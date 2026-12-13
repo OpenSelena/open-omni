@@ -2,8 +2,8 @@
  * Open Omni Installer Edge Worker
  *
  * Serves `install.sh` when users run:
- *   curl -fsSL https://open-omni.sh | sh
- *   or: curl https://open-omni.sh | sh
+ *   curl -fsSL https://mint.dev.cv | sh
+ *   or: curl https://mint.dev.cv | sh
  *
  * Deployable on Cloudflare Workers, Fastly Compute, or any V8 Edge runtime.
  */

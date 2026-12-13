@@ -1,5 +1,4 @@
-node_modules/
-dist/
+/target
 *.log
 .DS_Store
 .claude/
@@ -10,3 +9,9 @@ dist/
 *.pem
 *.key
 cookies*.txt
+
+# Local agent docs (not published)
+AGENTS.md
+CONTEXT.md
+
+release-v*/

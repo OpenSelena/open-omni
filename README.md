@@ -10,15 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/open-omni"><img src="https://img.shields.io/npm/v/open-omni?style=for-the-badge&color=C15F3C" alt="npm version" /></a>
-  <a href="https://github.com/OpenSelena/open-omni/releases/latest"><img src="https://img.shields.io/github/v/release/OpenSelena/open-omni?style=for-the-badge&label=release&color=F28500" alt="Latest release" /></a>
+  <a href="https://github.com/OpenSelena/open-omni/releases/latest"><img src="https://img.shields.io/github/v/release/OpenSelena/open-omni?style=for-the-badge&color=C15F3C" alt="Latest release" /></a>
   <a href="https://github.com/OpenSelena/open-omni/releases"><img src="https://img.shields.io/github/downloads/OpenSelena/open-omni/total?style=for-the-badge&label=downloads&color=1E6FE8" alt="Total downloads" /></a>
   <a href="https://github.com/OpenSelena/open-omni/stargazers"><img src="https://img.shields.io/github/stars/OpenSelena/open-omni?style=for-the-badge&color=FFD426" alt="GitHub stars" /></a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2AA845?style=for-the-badge" alt="License MIT" /></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D20-2AA845?style=for-the-badge&logo=node.js&logoColor=white" alt="Node 20+" /></a>
+  <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/rust-stablepackaged-EA2B2B?style=for-the-badge&logo=rust&logoColor=white" alt="Built in Rust" /></a>
   <a href="https://github.com/OpenSelena/open-omni/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/OpenSelena/open-omni/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white" alt="CI status" /></a>
   <a href="https://t.me/OpenSelena"><img src="https://img.shields.io/badge/Telegram-channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram channel" /></a>
 </p>
@@ -48,7 +47,7 @@
 
 ## Overview
 
-Open Omni puts `yt-dlp`, `gallery-dl`, and `ffmpeg` behind one terminal UI and four matching aliases (`open-omni`, `openomni`, `omni`, `oo`). Paste a link, pick a quality or playlist subset, and download straight to disk. Missing extraction engines download into `~/.open-omni/bin` when first used, and `ffmpeg-static` handles muxing when `ffmpeg` is not on `PATH`.
+Open Omni is a single Rust binary that puts `yt-dlp`, `gallery-dl`, and `ffmpeg` behind one terminal UI and four matching aliases (`open-omni`, `openomni`, `omni`, `oo`). Paste a link, pick a quality or playlist subset, and download straight to disk. Missing extraction engines download into `~/.open-omni/bin` when first used. No Node.js runtime is required.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/OpenSelena/open-omni/main/assets/home.png" alt="Open Omni home screen" width="900" />
@@ -69,40 +68,14 @@ Open Omni puts `yt-dlp`, `gallery-dl`, and `ffmpeg` behind one terminal UI and f
 
 ## Download and install
 
-Requires **Node 20+** for npm, Homebrew, and the shell installer. The standalone Windows `.zip` bundles Node.
+Open Omni ships as a single prebuilt binary per platform (Linux, macOS, Windows).`ffmpeg` is recommended for audio extraction and stream merging.
 
-<table>
-  <tr>
-    <th align="left">Method</th>
-    <th align="left">Command</th>
-    <th align="left">Notes</th>
-  </tr>
-  <tr>
-    <td><b>macOS & Linux script</b></td>
-    <td><code>curl -fsSL https://mint.dev.cv | sh</code></td>
-    <td>Installs into <code>~/.open-omni</code></td>
-  </tr>
-  <tr>
-    <td><b>Windows (WinGet)</b></td>
-    <td><code>winget install OpenSelena.OpenOmni</code></td>
-    <td>Portable package (or download <code>open-omni-windows-x64.zip</code> from <a href="https://github.com/OpenSelena/open-omni/releases/latest">Releases</a>)</td>
-  </tr>
-  <tr>
-    <td><b>Homebrew</b></td>
-    <td><code>brew install OpenSelena/tap/open-omni</code></td>
-    <td>Installs CLI aliases with <code>yt-dlp</code>, <code>gallery-dl</code>, and <code>ffmpeg</code></td>
-  </tr>
-  <tr>
-    <td><b>npm</b></td>
-    <td><code>npm install -g open-omni</code></td>
-    <td>Registers <code>open-omni</code>, <code>openomni</code>, <code>omni</code>, and <code>oo</code></td>
-  </tr>
-  <tr>
-    <td><b>npx</b></td>
-    <td><code>npx open-omni [url]</code></td>
-    <td>Runs without global install</td>
-  </tr>
-</table>
+| Method | Command | Notes |
+| :--- | :--- | :--- |
+| **macOS & Linux script** | `curl -fsSL https://mint.dev.cv \| sh` | Installs into `~/.open-omni/bin` |
+| **Windows (WinGet)** | `winget install OpenSelena.OpenOmni` | Portable package (or download the Windows zip from [Releases](https://github.com/OpenSelena/open-omni/releases/latest)) |
+| **Homebrew** | `brew install OpenSelena/tap/open-omni` | Builds the Rust binary via cargo; installs CLI aliases with `yt-dlp`, `gallery-dl`, and `ffmpeg` |
+| **Build from source** | `cargo build --release` | Requires a stable Rust toolchain; see below |
 
 ---
 
@@ -152,12 +125,12 @@ open-omni -U
 ## Engines and sources
 
 | Area | How it works |
-|---|---|
-| <img src="https://img.shields.io/badge/-Video_%26_Audio-C15F3C?style=for-the-badge&labelColor=555555&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDR2MTZoMjBWNEgyem03LjUgMTJWOGw3IDQtNyA0eiIvPjwvc3ZnPg==" height="24" alt="Video & Audio" /> | Uses `yt-dlp` across 1,800+ sites with time slicing and SponsorBlock filtering. |
-| <img src="https://img.shields.io/badge/-Photos_%26_Posts-F28500?style=for-the-badge&labelColor=555555&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDR2MTZoMjBWNEgyem00IDNoM3YzSDZWN3ptMTQgMTFINGw1LTYgMy41IDQgMi41LTMgNSA1eiIvPjwvc3ZnPg==" height="24" alt="Photos & Posts" /> | Resolves public Instagram `/embed/captioned/` posts and Bluesky AT Protocol (`public.api.bsky.app`) threads directly, and hands 250+ gallery sites to `gallery-dl`. |
-| <img src="https://img.shields.io/badge/-FFmpeg_%26_Streams-007808?style=for-the-badge&labelColor=555555&logo=ffmpeg&logoColor=white" height="24" alt="FFmpeg & Streams" /> | Uses system `ffmpeg` (or bundled `ffmpeg-static`) to merge adaptive streams, convert audio formats, remux Bluesky HLS playlists, and embed subtitles, covers, and chapters. |
-| <img src="https://img.shields.io/badge/-Batches_%26_Resume-1E6FE8?style=for-the-badge&labelColor=555555&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDVoM3YzSDNWNXptNSAxaDEzdjJIOFY2em0tNSA1aDN2M0gzdi0zem01IDFoMTN2Mkg4di0yem0tNSA1aDN2M0gzdi0zem01IDFoMTN2Mkg4di0yeiIvPjwvc3ZnPg==" height="24" alt="Batches & Resume" /> | Runs bounded parallel workers and tracks finished files in `ledger.json` so interrupted queues resume cleanly. |
-| <img src="https://img.shields.io/badge/-Cookies_%26_Proxies-2AA845?style=for-the-badge&labelColor=555555&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik03IDEwVjZhNSA1IDAgMCAxIDEwIDB2NGgydjExSDVWMTBoMnptMiAwaDZWNmEzIDMgMCAwIDAtNiAwdjR6bTIgNHY0aDJ2LTRoLTJ6Ii8+PC9zdmc+" height="24" alt="Cookies & Proxies" /> | Extracts local browser cookies (Firefox, Zen, Chrome, Brave, Edge, Floorp, Waterfox, Safari) only on auth walls (`401`/`403`/login redirect), or reads Netscape files. |
+| :--- | :--- |
+| **Video & Audio** | Uses `yt-dlp` across 1,800+ sites with time slicing and SponsorBlock filtering. |
+| **Photos & Posts** | Resolves public Instagram `/embed/captioned/` posts and Bluesky AT Protocol (`public.api.bsky.app`) threads directly, and hands 250+ gallery sites to `gallery-dl`. |
+| **FFmpeg & Streams** | Uses system `ffmpeg` (or `~/.open-omni/bin/ffmpeg` when present) to merge adaptive streams, convert audio formats, remux Bluesky HLS playlists, and embed subtitles, covers, and chapters. |
+| **Batches & Resume** | Runs bounded parallel workers and tracks finished files in `ledger.json` so interrupted queues resume cleanly. |
+| **Cookies & Proxies** | Extracts local browser cookies (Firefox, Zen, Chrome, Brave, Edge, Floorp, Waterfox, Safari) only on auth walls (`401`/`403`/login redirect), or reads Netscape files. |
 
 ---
 
@@ -274,23 +247,21 @@ Contact for copyright, security, or general inquiries: [igect@vk.com](mailto:ige
 
 ## Build from source
 
-Requires **Node 20+** and npm:
+Requires a stable Rust toolchain (no Node.js):
 
 ```sh
 git clone https://github.com/OpenSelena/open-omni.git
 cd open-omni
-npm ci
-npm test && npm run typecheck && npm run build
-npm start
+cargo test
+cargo build --release
+./target/release/open-omni --help
 ```
-
-On filesystems without symlink support (such as exFAT), install with `npm ci --no-bin-links` as documented in [AGENTS.md](AGENTS.md).
 
 ---
 
 ## Credits and license
 
-Built on [yt-dlp](https://github.com/yt-dlp/yt-dlp), [gallery-dl](https://codeberg.org/mikf/gallery-dl), [FFmpeg](https://ffmpeg.org/), [React](https://react.dev/), [Ink](https://github.com/vadimdemedes/ink), [tsup](https://tsup.egoist.dev/), and [tsx](https://tsx.is/).
+Built in Rust on [tokio](https://tokio.rs/), [reqwest](https://docs.rs/reqwest), [ratatui](https://ratatui.rs/), and [crossterm](https://github.com/crossterm-rs/crossterm), with extraction by [yt-dlp](https://github.com/yt-dlp/yt-dlp), [gallery-dl](https://codeberg.org/mikf/gallery-dl), and [FFmpeg](https://ffmpeg.org/).
 
 Bug reports and pull requests go to [Issues](https://github.com/OpenSelena/open-omni/issues) and [Pull requests](https://github.com/OpenSelena/open-omni/pulls). Questions live on [Telegram](https://t.me/OpenSelena) or via email at [igect@vk.com](mailto:igect@vk.com). Released under the [MIT License](LICENSE) by [OpenSelena](https://github.com/OpenSelena).
 
@@ -299,5 +270,5 @@ Bug reports and pull requests go to [Issues](https://github.com/OpenSelena/open-
 </p>
 
 <p align="center">
-  <a href="https://github.com/OpenSelena/open-omni/releases/latest"><b>Download Open Omni</b></a> · <a href="https://www.npmjs.com/package/open-omni">npm</a> · <a href="LICENSE">MIT</a>
+  <a href="https://github.com/OpenSelena/open-omni/releases/latest"><b>Download Open Omni</b></a> · <a href="https://github.com/OpenSelena/open-omni">GitHub</a> · <a href="LICENSE">MIT</a>
 </p>

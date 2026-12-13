@@ -4,6 +4,15 @@ All notable changes to Open Omni are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-14
+
+### Changed — full Rust rewrite
+
+- Rewrote Open Omni from scratch in Rust (`src/*.rs`, Cargo): tokio + reqwest (rustls), ratatui/crossterm TUI, serde_json config/ledger/history. The TypeScript/Ink implementation, npm packaging, and Node-dependent Homebrew formula are removed.
+- Distribution is now a single binary per platform: `install.sh` downloads prebuilt release archives, Homebrew builds via cargo, and `release.yml` produces linux/macOS/Windows assets. Winget manifests regenerate from `src/distribution.rs` at release time.
+- `config.json`, `ledger.json`, and `history.json` formats are unchanged, so existing users migrate invisibly. Engine binaries still live in `~/.open-omni/bin`.
+- Known gap: no bundled-ffmpeg fallback (the old npm `ffmpeg-static`); a system `ffmpeg` or `~/.open-omni/bin/ffmpeg` is used when present.
+
 ## [1.5.2] - 2026-11-25
 
 [Diff: v1.5.1...v1.5.2](https://github.com/OpenSelena/open-omni/compare/v1.5.1...v1.5.2)
